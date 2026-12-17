@@ -1,6 +1,6 @@
 # RageUIX
 
-Native GTA V menus for the [LS:MP](https://lsmp.gg) platform.
+Native GTA V menus for the <sup><a href="https://lsmp.gg"><img src=".github/assets/lsmp.svg" alt="" height="14"></a></sup>[LS:MP](https://lsmp.gg) platform.
 
 ![RageUIX showcase](.github/assets/showcase.jpg)
 
