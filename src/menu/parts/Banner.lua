@@ -2,7 +2,9 @@ local invalidate <const> = RageUIX.invalidate
 local Part <const> = RageUIX.Part
 local Scaleform <const> = RageUIX.Scaleform
 local Styles <const> = RageUIX.Styles
+local Screen <const> = RageUIX.Screen
 local settings <const> = RageUIX.Settings.banner
+local GLARE_WIDTH <const>, GLARE_HEIGHT <const> = 431, 107
 
 ---@class RageUIX.BannerOptions
 ---@field bannerDictionary string?
@@ -72,7 +74,9 @@ function Banner:drawGlare(context)
     if not self.movie:ready() then
         return
     end
-    local x = context.x / 1860 + context.safeX / 53.211
-    local y = context.y / 1080 + context.safeY / 33.195020746888
-    self.movie:draw(x, y, context.width / 430, settings.height / 100)
+    local width = context.width / GLARE_WIDTH * Screen.scaleX * Screen.width
+    local height = settings.height / GLARE_HEIGHT
+    local left = Screen.toX(context.x) - Screen.safeLeft * width
+    local top = Screen.toY(context.y) - Screen.safeTop * height
+    self.movie:draw(left + width * 0.5, top + height * 0.5, width, height)
 end

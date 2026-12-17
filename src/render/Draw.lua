@@ -34,9 +34,9 @@ end
 ---@param height number
 ---@param color RageUIX.Color
 function Draw.rect(x, y, width, height, color)
-    local sw, sh = Screen.width, Screen.height
-    local w, h = width / sw, height / sh
-    local cx, cy = x / sw + w * 0.5, y / sh + h * 0.5
+    local sx, sy = Screen.scaleX, Screen.scaleY
+    local w, h = width * sx, height * sy
+    local cx, cy = Screen.originX + x * sx + w * 0.5, Screen.originY + y * sy + h * 0.5
     local r, g, b, a = color.r, color.g, color.b, color.a
     drawRect(cx, cy, w, h, r, g, b, a, false)
     if Recorder.recording then
@@ -59,10 +59,10 @@ function Draw.sprite(dictionary, texture, x, y, width, height, color, heading)
         end
         return
     end
-    local sw, sh = Screen.width, Screen.height
-    local w, h = width / sw, height / sh
+    local sx, sy = Screen.scaleX, Screen.scaleY
+    local w, h = width * sx, height * sy
     local tint = color or WHITE
-    local cx, cy = x / sw + w * 0.5, y / sh + h * 0.5
+    local cx, cy = Screen.originX + x * sx + w * 0.5, Screen.originY + y * sy + h * 0.5
     local r, g, b, a, angle = tint.r, tint.g, tint.b, tint.a, heading or 0.0
     drawSprite(dictionary, texture, cx, cy, w, h, angle, r, g, b, a, false, 0)
     if Recorder.recording then

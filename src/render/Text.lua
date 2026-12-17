@@ -29,7 +29,7 @@ local add <const> = Text.add
 ---@param wrap number?
 function Text.draw(text, x, y, style, wrap)
     local align, wrapStart, wrapEnd = style:apply(x, wrap)
-    local left, top = x / Screen.width, y / Screen.height
+    local left, top = Screen.originX + x * Screen.scaleX, Screen.originY + y * Screen.scaleY
     beginTextCommandDisplayText(LABEL)
     add(text)
     endTextCommandDisplayText(left, top, 0)
@@ -43,11 +43,12 @@ end
 ---@param scale number
 ---@return number
 function Text.measure(text, font, scale)
+    local _, scaleX = Screen.aspect()
     beginTextCommandGetScreenWidthOfDisplayText(LABEL)
     add(text)
     setTextFont(font)
     setTextScale(1.0, scale)
-    return endTextCommandGetScreenWidthOfDisplayText(true) * Screen.width
+    return endTextCommandGetScreenWidthOfDisplayText(true) / scaleX
 end
 
 ---@param text string
@@ -89,5 +90,5 @@ function Text.lines(text, x, y, style, wrap)
     style:apply(x, wrap)
     beginTextCommandGetNumberOfLinesForString(LABEL)
     add(text)
-    return endTextCommandGetNumberOfLinesForString(Screen.relativeX(x), Screen.relativeY(y))
+    return endTextCommandGetNumberOfLinesForString(Screen.toX(x), Screen.toY(y))
 end

@@ -13,6 +13,7 @@ local beginTextCommandDisplayText <const> = beginTextCommandDisplayText
 local addTextComponentSubstringPlayerName <const> = addTextComponentSubstringPlayerName
 local endTextCommandDisplayText <const> = endTextCommandDisplayText
 local utf8offset <const> = utf8.offset
+local Screen <const> = RageUIX.Screen
 
 local TEXT_LABEL <const> = "CELL_EMAIL_BCON"
 local TEXT_CHUNK <const> = 99
@@ -43,7 +44,8 @@ local count = 0
 local valid, complete = false, false
 ---@type RageUIX.Menu?
 local menu
-local revision, safeX, safeY, mouse, cursorX, cursorY = -1, 0, 0, false, 0, 0
+local revision, mouse, cursorX, cursorY = -1, false, 0, 0
+local originX, originY, scaleX = 0, 0, 0
 
 ---@param text string
 local function addText(text)
@@ -65,7 +67,8 @@ Recorder.addText = addText
 ---@return boolean
 function Recorder.matches(target, context)
     return valid and target == menu and revision == RageUIX.revision
-        and context.safeX == safeX and context.safeY == safeY and context.mouse == mouse
+        and Screen.originX == originX and Screen.originY == originY and Screen.scaleX == scaleX
+        and context.mouse == mouse
         and (not mouse or (context.cursorX == cursorX and context.cursorY == cursorY))
 end
 
@@ -87,7 +90,8 @@ local STOP <const> = setmetatable({}, {
 function Recorder.start(target, context)
     count, valid, complete = 0, false, true
     menu, revision = target, RageUIX.revision
-    safeX, safeY, mouse = context.safeX, context.safeY, context.mouse
+    originX, originY, scaleX = Screen.originX, Screen.originY, Screen.scaleX
+    mouse = context.mouse
     cursorX, cursorY = context.cursorX, context.cursorY
     Recorder.recording = true
     return STOP

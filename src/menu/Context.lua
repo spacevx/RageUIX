@@ -12,8 +12,6 @@ local Text <const> = RageUIX.Text
 ---@field y number
 ---@field width number
 ---@field offset number
----@field safeX number
----@field safeY number
 ---@field mouse boolean
 ---@field cursorX number
 ---@field cursorY number
@@ -25,7 +23,7 @@ RageUIX.Context = Context
 function Context:init(controls, audio)
     self.controls, self.audio = controls, audio
     self.x, self.y, self.width, self.offset = 0, 0, 0, 0
-    self.safeX, self.safeY, self.cursorX, self.cursorY = 0, 0, 0, 0
+    self.cursorX, self.cursorY = 0, 0
     self.mouse = false
 end
 
@@ -35,11 +33,7 @@ function Context:begin(menu)
     self.x, self.y = menu.x, menu.y
     self.offset = menu.widthOffset
     self.width = RageUIX.Settings.width + menu.widthOffset
-    self.safeX, self.safeY = 0, 0
-    if menu.safezone then
-        self.safeX, self.safeY = Screen.safeZone()
-        Screen.alignTopLeft()
-    end
+    Screen.anchor(menu.align, self.width, menu.safezone)
     self:trackCursor(menu.mouse)
 end
 
@@ -49,12 +43,6 @@ function Context:trackCursor(mouse)
     if mouse then
         self.cursorX, self.cursorY = Screen.cursor()
         setMouseCursorThisFrame()
-    end
-end
-
-function Context:finish()
-    if self.menu.safezone then
-        Screen.resetAlign()
     end
 end
 
@@ -101,7 +89,7 @@ function Context:hovered(x, y, width, height)
     if not self.mouse then
         return false
     end
-    local left, top = self.x + x + self.safeX, self.y + y + self.safeY
+    local left, top = self.x + x, self.y + y
     return self.cursorX >= left and self.cursorX <= left + width and self.cursorY > top and self.cursorY < top + height
 end
 
@@ -123,11 +111,11 @@ end
 ---@param x number
 ---@return number
 function Context:cursorOffsetX(x)
-    return self.cursorX - self.safeX - (self.x + x)
+    return self.cursorX - (self.x + x)
 end
 
 ---@param y number
 ---@return number
 function Context:cursorOffsetY(y)
-    return self.cursorY - self.safeY - (self.y + y)
+    return self.cursorY - (self.y + y)
 end

@@ -25,6 +25,7 @@ local DISPLAY <const> = { "banner", "subtitle", "background", "navigation", "ins
 ---@field subtitle string?
 ---@field x number?
 ---@field y number?
+---@field align RageUIX.Align? horizontal anchor in the safe zone, `"left"` by default
 ---@field widthOffset number?
 ---@field mouse boolean?
 ---@field safezone boolean?
@@ -39,6 +40,7 @@ local DISPLAY <const> = { "banner", "subtitle", "background", "navigation", "ins
 ---@field title string
 ---@field x number
 ---@field y number
+---@field align RageUIX.Align
 ---@field widthOffset number
 ---@field mouse boolean
 ---@field safezone boolean
@@ -61,6 +63,7 @@ local DISPLAY <const> = { "banner", "subtitle", "background", "navigation", "ins
 ---@field new fun(options: RageUIX.MenuOptions?): RageUIX.Menu
 ---@field setTitle fun(self: RageUIX.Menu, title: string): RageUIX.Menu
 ---@field setMouse fun(self: RageUIX.Menu, enabled: boolean): RageUIX.Menu
+---@field setAlign fun(self: RageUIX.Menu, align: RageUIX.Align): RageUIX.Menu
 ---@field setWindow fun(self: RageUIX.Menu, window: RageUIX.Window?): RageUIX.Menu
 ---@field addButton fun(self: RageUIX.Menu, options: RageUIX.ButtonOptions): RageUIX.Button
 ---@field addCheckbox fun(self: RageUIX.Menu, options: RageUIX.CheckboxOptions): RageUIX.Checkbox
@@ -78,6 +81,7 @@ function Menu:init(options)
     options = options or {}
     self.title = options.title or ""
     self.x, self.y = options.x or 0, options.y or 0
+    self.align = options.align or "left"
     self.widthOffset = options.widthOffset or Settings.widthOffset
     self.mouse = options.mouse == true
     self.safezone = options.safezone ~= false
@@ -126,7 +130,7 @@ end
 function Menu:inheritedOptions()
     local banner = self.banner
     return {
-        title = self.title, subtitle = self.subtitle.text, x = self.x, y = self.y,
+        title = self.title, subtitle = self.subtitle.text, x = self.x, y = self.y, align = self.align,
         widthOffset = self.widthOffset, mouse = self.mouse, safezone = self.safezone,
         pageSize = self.pagination.size, display = self.display,
         bannerDictionary = banner.dictionary, bannerTexture = banner.texture,
@@ -203,7 +207,7 @@ function Menu:currentItem()
     return self.items[self.index]
 end
 
-RageUIX.properties(Menu, { "title", "mouse", "window" })
+RageUIX.properties(Menu, { "title", "mouse", "window", "align" })
 
 ---@param subtitle string
 ---@return self
@@ -412,7 +416,6 @@ function Menu:frame(context)
         self:handleNavigation(context.controls)
         self:draw(context)
     end
-    context:finish()
     if self.display.instructionalButtons then
         self.instructional:render(self.closable)
     end

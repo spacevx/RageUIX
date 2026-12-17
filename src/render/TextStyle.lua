@@ -56,19 +56,19 @@ end
 ---@param wrap number?
 ---@return integer align, number wrapStart, number wrapEnd
 function TextStyle:layout(x, wrap)
-    local width = Screen.width
-    local left = x / width
+    local scaleX = Screen.scaleX
+    local left = Screen.originX + x * scaleX
     local align = self.align
     if align == "center" then
         if wrap then
-            local half = wrap / width / 2
+            local half = wrap * scaleX * 0.5
             return ALIGN_CENTRE_WRAP, left - half, left + half
         end
         return ALIGN_CENTRE, 0.0, 0.0
     elseif align == "right" then
         return ALIGN_RIGHT, 0.0, left
     elseif wrap then
-        return ALIGN_WRAP, left, left + wrap / width
+        return ALIGN_WRAP, left, left + wrap * scaleX
     end
     return ALIGN_LEFT, 0.0, 0.0
 end
