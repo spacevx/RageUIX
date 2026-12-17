@@ -8,7 +8,7 @@ Native GTA V menus for the <sup><a href="https://lsmp.gg"><img src=".github/asse
 
 ## <a href="https://lsmp.gg"><img src=".github/assets/lsmp.svg" alt="LS:MP" height="32" align="center"></a> Built for LS:MP
 
-RageUIX is made for [LS:MP](https://lsmp.gg), the multiplayer platform for GTA V Enhanced, and its scripting API. Discover the platform on [lsmp.gg](https://lsmp.gg) and join the community on the [LS:MP Discord](https://discord.gg/FZSz2yS4RX).
+RageUIX is made for [LS:MP](https://lsmp.gg), the modding platform for GTA V Enhanced, and its scripting API. Discover the platform on [lsmp.gg](https://lsmp.gg) and join the community on the [LS:MP Discord](https://discord.gg/FZSz2yS4RX).
 
 ## Credits
 
