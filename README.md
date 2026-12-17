@@ -1,0 +1,16 @@
+# RageUIX
+
+Native GTA V menus for the [LS:MP](https://lsmp.gg) platform.
+
+![RageUIX showcase](.github/assets/showcase.jpg)
+
+![Panels and heritage window](.github/assets/panels.jpg)
+
+## Built for LS:MP
+
+RageUIX is made for [LS:MP](https://lsmp.gg), the multiplayer platform for GTA V Enhanced, and its scripting API. Discover the platform on [lsmp.gg](https://lsmp.gg) and join the community on the [LS:MP Discord](https://discord.gg/FZSz2yS4RX).
+
+## Credits
+
+- [RageUI](https://github.com/ImBaphomettt/RageUI) by Dylan Malandain (iTexZoz), Kalyptus, Parow and Frazzle: RageUIX is built on their work. Thank you!
+- [LS:MP](https://lsmp.gg) and its team, for the platform and the API RageUIX runs on. Thank you!
