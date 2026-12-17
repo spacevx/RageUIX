@@ -34,7 +34,7 @@ function Stepper:arrowColor(selected)
     if not self.enabled then
         return colors.disabled
     end
-    return selected and colors.black or colors.white
+    return self:darkContent(selected) and colors.black or colors.white
 end
 
 ---@param context RageUIX.Context

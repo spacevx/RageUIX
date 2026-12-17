@@ -38,7 +38,7 @@ function Button:centeredStyle(selected)
     if not self.enabled then
         return Styles.labelCenteredDisabled
     end
-    return selected and Styles.labelCenteredSelected or Styles.labelCentered
+    return self:darkContent(selected) and Styles.labelCenteredSelected or Styles.labelCentered
 end
 
 ---@param context RageUIX.Context

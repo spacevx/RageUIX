@@ -22,6 +22,7 @@ local panels <const> = main:createSubMenu({
     bannerTexture = "casinoui_roulette_high",
 })
 local heritage <const> = main:createSubMenu({ subtitle = "~b~HERITAGE" })
+local colours <const> = main:createSubMenu({ subtitle = "~b~COLOURS" })
 
 main:addCheckbox({
     label = "Add ketchup ?",
@@ -63,6 +64,7 @@ main:addButton({
 })
 
 main:addButton({ label = "Heritage", rightLabel = ">>>", description = "Heritage window and sliders.", submenu = heritage })
+main:addButton({ label = "Colours", rightLabel = ">>>", description = "Rows with their own colours.", submenu = colours })
 main:addButton({ label = "Locked", enabled = false, description = "Disabled items show a lock and play an error sound." })
 
 main:addButton({
@@ -77,7 +79,7 @@ main:addCheckbox({
     checked = true,
     description = "Show or hide the cursor in every menu of the showcase.",
     onChange = function(_, checked)
-        for _, menu in ipairs({ main, panels, heritage }) do
+        for _, menu in ipairs({ main, panels, heritage, colours }) do
             menu:setMouse(checked)
         end
     end,
@@ -126,6 +128,39 @@ heritage:addList({
 heritage:addSeparator("Mix")
 heritage:addHeritageSlider({ label = "Resemblance", value = 5 })
 heritage:addHeritageSlider({ label = "Skin tone", value = 5 })
+
+local Color <const> = RageUIX.Color
+local purple <const> = Color.new(93, 63, 211)
+local lilac <const> = Color.new(180, 160, 255)
+local yellow <const> = Color.new(240, 200, 50)
+local pink <const> = Color.new(200, 40, 120)
+local teal <const> = Color.new(20, 120, 120)
+local rose <const> = Color.new(255, 150, 200)
+local mint <const> = Color.new(100, 220, 210)
+local palette <const> = { purple, yellow, pink, teal }
+
+colours:addButton({
+    label = "Purple",
+    rightBadge = Badge.Crown,
+    backgroundColor = purple,
+    highlightColor = lilac,
+    description = "Dark content on the light highlight, white content on the dark background.",
+})
+colours:addList({
+    label = "Yellow",
+    items = foods,
+    backgroundColor = yellow,
+    description = "Content turns dark on a light colour.",
+})
+colours:addCheckbox({ label = "Pink", checked = true, backgroundColor = pink, highlightColor = rose })
+colours:addSlider({ label = "Teal", max = 10, value = 5, backgroundColor = teal, highlightColor = mint })
+colours:addList({
+    label = "Highlight",
+    items = { "Purple", "Yellow", "Pink", "Teal", "Default" },
+    description = "Changes the highlight of this row with setHighlightColor.",
+    onChange = function(item, index) item:setHighlightColor(palette[index]) end,
+    highlightColor = purple,
+})
 
 lsmp.registerCommand("rageuix", { help = "Open or close the RageUIX showcase" }, function()
     main:toggle()

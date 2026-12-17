@@ -43,7 +43,7 @@ end
 ---@return string
 function Checkbox:texture(selected)
     local set = self.checked and TEXTURES[self.style] or TEXTURES.blank
-    return selected and set.selected or set.normal
+    return self:darkContent(selected) and set.selected or set.normal
 end
 
 ---@param context RageUIX.Context

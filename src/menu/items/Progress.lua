@@ -54,7 +54,7 @@ function Progress:drawContent(context, selected)
     local text = self.counter and (self.value .. "/" .. self.max) or tostring(self.value)
     context:text(text, Item.layout.rightX + context.offset, Item.layout.rightY, self:rightStyle(selected))
     local track, fill = LIGHT, colors.black
-    if selected then
+    if self:darkContent(selected) then
         track, fill = colors.black, LIGHT
     end
     context:rect(LAYOUT.track.x, LAYOUT.track.y, LAYOUT.track.width + context.offset, LAYOUT.track.height, track)

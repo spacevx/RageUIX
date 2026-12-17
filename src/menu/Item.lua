@@ -35,6 +35,8 @@ local colors <const> = RageUIX.Settings.colors
 ---@field setDescription fun(self: RageUIX.Item, description: string?): RageUIX.Item
 ---@field setEnabled fun(self: RageUIX.Item, enabled: boolean): RageUIX.Item
 ---@field setRightLabel fun(self: RageUIX.Item, rightLabel: string?): RageUIX.Item
+---@field setBackgroundColor fun(self: RageUIX.Item, backgroundColor: RageUIX.Color?): RageUIX.Item
+---@field setHighlightColor fun(self: RageUIX.Item, highlightColor: RageUIX.Color?): RageUIX.Item
 ---@field addColourPanel fun(self: RageUIX.Item, options: RageUIX.ColourPanelOptions): RageUIX.ColourPanel
 ---@field addGridPanel fun(self: RageUIX.Item, options: RageUIX.GridPanelOptions?): RageUIX.GridPanel
 ---@field addPercentagePanel fun(self: RageUIX.Item, options: RageUIX.PercentagePanelOptions?): RageUIX.PercentagePanel
@@ -65,7 +67,7 @@ function Item:height()
     return Item.layout.height
 end
 
-RageUIX.properties(Item, { "label", "description", "enabled", "rightLabel" })
+RageUIX.properties(Item, { "label", "description", "enabled", "rightLabel", "backgroundColor", "highlightColor" })
 
 ---@param left RageUIX.Badge?
 ---@param right RageUIX.Badge?
@@ -145,12 +147,27 @@ function Item:currentLeftBadge()
 end
 
 ---@param selected boolean
+---@return boolean
+function Item:darkContent(selected)
+    local color = self.backgroundColor
+    if selected then
+        color = self.highlightColor
+        if not color then
+            return true
+        end
+    elseif not color then
+        return false
+    end
+    return (color.r * 299 + color.g * 587 + color.b * 114) / 1000 > Item.layout.darkTextLuminance
+end
+
+---@param selected boolean
 ---@return RageUIX.TextStyle
 function Item:labelStyle(selected)
     if not self.enabled then
         return Styles.labelDisabled
     end
-    return selected and Styles.labelSelected or Styles.label
+    return self:darkContent(selected) and Styles.labelSelected or Styles.label
 end
 
 ---@param selected boolean
@@ -159,7 +176,7 @@ function Item:rightStyle(selected)
     if not self.enabled then
         return Styles.rightDisabled
     end
-    return selected and Styles.rightSelected or Styles.right
+    return self:darkContent(selected) and Styles.rightSelected or Styles.right
 end
 
 ---@param context RageUIX.Context
@@ -172,6 +189,7 @@ end
 ---@param context RageUIX.Context
 ---@param selected boolean
 function Item:drawBadges(context, selected)
+    selected = self:darkContent(selected)
     local left = self:currentLeftBadge()
     if left then
         left:draw(context, 0, Item.layout.badgeY, selected)

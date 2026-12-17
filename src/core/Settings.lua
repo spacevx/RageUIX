@@ -44,6 +44,7 @@ RageUIX.Settings = {
         base = {
             height = 38, textX = 8, textY = 3, rightX = 420, rightY = 4,
             leftBadgeOffset = 27, rightBadgeOffset = 32, badgeY = -2, rightBadgeX = 385, badgeSize = 40,
+            darkTextLuminance = 150,
             highlight = { dictionary = "commonmenu", texture = "gradient_nav" },
         },
         checkbox = { dictionary = "commonmenu", x = 380, y = -6, size = 50 },
