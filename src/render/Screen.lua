@@ -7,8 +7,6 @@ local getControlNormal <const> = getControlNormal
 
 local RATIO_16_9 <const> = 1.7777777910233
 
----@alias RageUIX.Align "left"|"center"|"right"
-
 ---@class RageUIX.Screen
 ---@field width number reference width: layout numbers are pixels of a 1920x1080 screen at 16:9
 ---@field height number reference height
