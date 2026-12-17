@@ -1,0 +1,12 @@
+{
+	"title": "RageUIX demo",
+	"description": "Showcase of RageUIX (/rageuix in F8 to open demo menu)",
+	"author": "Space V",
+	"version": "0.2.0",
+
+	"dependencies": "rageuix",
+	"client_scripts": [
+		"@rageuix/src/init.lua",
+		"client/main.lua"
+	]
+}

@@ -13,4 +13,4 @@ RageUIX is made for [LS:MP](https://lsmp.gg), the multiplayer platform for GTA V
 ## Credits
 
 - [RageUI](https://github.com/ImBaphomettt/RageUI) by Dylan Malandain (iTexZoz), Kalyptus, Parow and Frazzle: RageUIX is built on their work. Thank you!
-- [LS:MP](https://lsmp.gg) and its team, for the platform and the API RageUIX runs on. Thank you!
+- [LS:MP](https://lsmp.gg) and its team, for the platform & the API RageUIX runs on. Thank you!
